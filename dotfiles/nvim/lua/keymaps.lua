@@ -26,19 +26,22 @@ vim.keymap.set("n", "<leader>e", ":Ex<CR>", { desc = "Exit to file explorer" })
 vim.keymap.set("n", "<leader>w", ":w<CR>", { desc = "Save" })
 vim.keymap.set("n", "<leader>q", ":q<CR>", { desc = "Quit" })
 
-local function tmux_move(direction)
+local function nav(direction)
   local old_win = vim.api.nvim_get_current_win()
   vim.cmd('wincmd ' .. direction)
-  if old_win == vim.api.nvim_get_current_win() then
-    if os.getenv("TMUX") then
-      local tmux_dirs = { h = 'L', j = 'D', k = 'U', l = 'R' }
-      vim.fn.system('tmux select-pane -' .. tmux_dirs[direction])
-    end
+  if old_win ~= vim.api.nvim_get_current_win() then return end
+  if os.getenv("TMUX") then
+    local tmux_dirs = { h = 'L', j = 'D', k = 'U', l = 'R' }
+    vim.fn.system('tmux select-pane -' .. tmux_dirs[direction])
+  elseif os.getenv("REX_BLOCK") then
+    local rex_dirs = { h = 'left', j = 'down', k = 'up', l = 'right' }
+    local bin = os.getenv("REX_BIN_DIR")
+    vim.system({ bin and (bin .. "/rex") or "rex", "focus", rex_dirs[direction] })
   end
 end
 
 local opts = { silent = true }
-vim.keymap.set('n', '<C-h>', function() tmux_move('h') end, opts)
-vim.keymap.set('n', '<C-j>', function() tmux_move('j') end, opts)
-vim.keymap.set('n', '<C-k>', function() tmux_move('k') end, opts)
-vim.keymap.set('n', '<C-l>', function() tmux_move('l') end, opts)
+vim.keymap.set('n', '<C-h>', function() nav('h') end, opts)
+vim.keymap.set('n', '<C-j>', function() nav('j') end, opts)
+vim.keymap.set('n', '<C-k>', function() nav('k') end, opts)
+vim.keymap.set('n', '<C-l>', function() nav('l') end, opts)

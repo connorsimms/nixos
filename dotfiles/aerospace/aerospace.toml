@@ -56,7 +56,7 @@ on-mode-changed = []
 
     # All possible modifiers: cmd, alt, ctrl, shift
 
-    cmd-enter = "exec-and-forget open -n -a 'kitty'"
+    # cmd-enter = "exec-and-forget open -n -a 'kitty'"
 
     cmd-esc = 'reload-config'
 

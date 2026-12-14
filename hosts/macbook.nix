@@ -24,6 +24,7 @@
       chrome.enable = true;
       openscreen.enable = true;
       rekordbox.enable = true;
+      rex.enable = true;
       spotify.enable = true;
       turkey.enable = false;
     };
