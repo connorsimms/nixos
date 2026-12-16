@@ -13,7 +13,7 @@
     assertions = [
       {
         assertion = pkgs.stdenv.hostPlatform.isDarwin;
-        message = "modules.rekordbox is macOS-only; it installs a Homebrew cask.";
+        message = "modules.rekordbox is macOS-only";
       }
     ];
 

@@ -13,7 +13,7 @@
     assertions = [
       {
         assertion = pkgs.stdenv.hostPlatform.isDarwin;
-        message = "modules.openscreen is macOS-only; it installs a Homebrew cask.";
+        message = "modules.openscreen is macOS-only";
       }
     ];
 

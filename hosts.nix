@@ -26,15 +26,11 @@ let
       ];
     };
 
-  # `nixos-rebuild (switch) --flake <path-to-flake>#<hostname>`
-  # `nixos-rebuild (switch) --flake github:<owner>/<repo>#<hostname>`
   nixosConfigurations = {
     desktop = mkNixos "x86_64-linux" ./hosts/desktop.nix;
     orb = mkNixos "aarch64-linux" ./hosts/orb.nix;
   };
 
-  # `darwin-rebuild (switch) --flake <path-to-flake>#<hostname>`
-  # `darwin-rebuild (switch) --flake github:<owner>/<repo>#<hostname>`
   darwinConfigurations = {
     macbook = darwin.lib.darwinSystem {
       system = "aarch64-darwin";
@@ -52,10 +48,8 @@ in
 {
   inherit nixosConfigurations darwinConfigurations;
 
-  # `nix fmt`
   formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
 
-  # `nix develop`
   devShells = forAllSystems (
     system:
     let
@@ -71,20 +65,6 @@ in
     }
   );
 
-  # `nix flake init -t <path-to-flake>#cpp`
-  templates = {
-    cpp = {
-      path = ./templates/cpp;
-      description = "C++ with CMake presets, Ninja and a gcc/clang devshell";
-    };
-    python = {
-      path = ./templates/python;
-      description = "Python with uv on a nix-provided interpreter";
-    };
-  };
-
-  # `nix flake check` - run checks for the current system
-  # `nix flake check --all-systems` - evaluate all hosts
   checks = {
     aarch64-darwin.macbook = darwinConfigurations.macbook.system;
     x86_64-linux.desktop = nixosConfigurations.desktop.config.system.build.toplevel;
