@@ -13,6 +13,7 @@
     keyboard.enable = true;
     graphics.enable = true;
     nvidia.enable = true;
+    dolphin.enable = true;
     perf.enable = true;
     cpupower.enable = true;
     pipewire.enable = true;

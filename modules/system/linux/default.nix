@@ -4,6 +4,7 @@
     ./systemd-boot.nix
     ./keyboard.nix
     ./graphics.nix
+    ./dolphin.nix
     ./nvidia.nix
     ./perf.nix
     ./cpupower.nix
