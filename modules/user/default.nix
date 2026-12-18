@@ -1,10 +1,11 @@
 { ... }:
 {
   imports = [
+    ./darwin.nix
     ./cli
     ./editor
     ./gui
-    ./service
+    ./lsp
     ./shell
     ./tui
     ./wm

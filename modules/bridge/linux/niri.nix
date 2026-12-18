@@ -1,12 +1,18 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
-  niriUsers = lib.filterAttrs (name: userConfig: userConfig.modules.niri.enable or false) config.home-manager.users;
+  niriUsers = lib.filterAttrs (
+    name: userConfig: userConfig.modules.niri.enable or false
+  ) config.home-manager.users;
 in
 {
   config = lib.mkIf (niriUsers != { }) {
 
     programs.niri.enable = true;
-    security.rtkit.enable = true;
     security.polkit.enable = true;
     services.udisks2.enable = true;
     programs.xwayland.enable = true;

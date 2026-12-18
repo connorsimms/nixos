@@ -1,8 +1,8 @@
 { ... }:
 {
-  home-manager.users.csimms = {
-    imports = [ ../../users/csimms.nix ];
-  };
+  imports = [
+    ./fonts.nix
+  ];
 
   home-manager.backupFileExtension = "backup";
   home-manager.useGlobalPkgs = true;

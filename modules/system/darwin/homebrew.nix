@@ -1,4 +1,9 @@
-{ config, lib, inputs, ... }:
+{
+  config,
+  lib,
+  inputs,
+  ...
+}:
 {
   imports = [
     inputs.nix-homebrew.darwinModules.nix-homebrew
@@ -21,13 +26,9 @@
 
       onActivation = {
         autoUpdate = true;
-        upgrade = true;
-        cleanup = "zap";
+        upgrade = false;
+        cleanup = "uninstall";
       };
     };
-
-    programs.zsh.shellInit = ''
-      eval "$(/opt/homebrew/bin/brew shellenv)"
-    '';
   };
 }

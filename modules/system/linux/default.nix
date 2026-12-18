@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, ... }:
 {
   imports = [
     ./systemd-boot.nix
@@ -10,14 +10,19 @@
     ./cpupower.nix
     ./pipewire.nix
     ./ly.nix
+    ./docs.nix
+    ./orbstack.nix
   ];
 
   users = {
-    mutableUsers = true;
+    mutableUsers = lib.mkDefault true;
 
     users.csimms = {
-      isNormalUser = true;
-      extraGroups = [ "wheel" "networkmanager" ];
+      isNormalUser = lib.mkDefault true;
+      extraGroups = [
+        "wheel"
+        "networkmanager"
+      ];
       initialPassword = "password";
     };
   };
