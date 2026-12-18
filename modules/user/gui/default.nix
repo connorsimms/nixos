@@ -10,7 +10,6 @@
     ./openscreen.nix
     ./rekordbox.nix
     ./spotify.nix
-    ./turkey.nix
     ./zen.nix
   ];
 }

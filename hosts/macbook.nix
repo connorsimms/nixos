@@ -26,7 +26,6 @@
       rekordbox.enable = true;
       rex.enable = true;
       spotify.enable = true;
-      turkey.enable = false;
     };
   };
 
