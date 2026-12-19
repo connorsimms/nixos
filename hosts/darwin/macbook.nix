@@ -1,12 +1,5 @@
 { ... }:
 {
-  imports = [
-    ../modules/bridge
-    ../modules/bridge/darwin
-    ../modules/system
-    ../modules/system/darwin
-  ];
-
   modules = {
     keyboard.enable = true;
     fonts.enable = true;
@@ -16,7 +9,7 @@
   };
 
   home-manager.users.csimms = {
-    imports = [ ../profiles/extra.nix ];
+    imports = [ ../../profiles/extra.nix ];
     home.stateVersion = "26.11";
     modules = {
       aerospace.enable = true;
@@ -29,6 +22,7 @@
     };
   };
 
+  nixpkgs.hostPlatform = "aarch64-darwin";
   nix.enable = false;
 
   system = {

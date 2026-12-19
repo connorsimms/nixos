@@ -1,11 +1,7 @@
 { ... }:
 {
   imports = [
-    ./desktop/hardware-configuration.nix
-    ../modules/bridge
-    ../modules/bridge/linux
-    ../modules/system
-    ../modules/system/linux
+    ./hardware-configuration.nix
   ];
 
   modules = {
@@ -23,7 +19,7 @@
   };
 
   home-manager.users.csimms = {
-    imports = [ ../profiles/extra.nix ];
+    imports = [ ../../../profiles/extra.nix ];
     home.stateVersion = "26.11";
 
     modules = {
