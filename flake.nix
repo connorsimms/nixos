@@ -25,5 +25,36 @@
     };
   };
 
-  outputs = inputs: import ./hosts.nix { inherit inputs; };
+  outputs =
+    inputs:
+    let
+      inherit (inputs) nixpkgs home-manager;
+      lib = import ./lib { inherit inputs; };
+    in
+    {
+      nixosConfigurations = lib.hostsIn ./hosts/nixos lib.mkNixos;
+      darwinConfigurations = lib.hostsIn ./hosts/darwin lib.mkDarwin;
+      homeConfigurations = lib.forAllSystems (lib.mkHome ./homes/portable.nix);
+
+      formatter = lib.forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
+
+      packages = lib.forAllSystems (system: {
+        home-manager = home-manager.packages.${system}.home-manager;
+      });
+
+      devShells = lib.forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          default = pkgs.mkShellNoCC {
+            packages = [
+              pkgs.nixfmt-tree
+              pkgs.nixd
+            ];
+          };
+        }
+      );
+    };
 }
