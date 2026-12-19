@@ -17,5 +17,7 @@
     home.packages = [
       pkgs.claude-code
     ];
+    # ~/.claude/settings.json and ~/.claude/skills/*
+    modules.dotfiles.packages = [ "claude" ];
   };
 }
