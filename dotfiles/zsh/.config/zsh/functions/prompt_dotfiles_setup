@@ -1,0 +1,72 @@
+# Prompt theme for promptinit: `prompt dotfiles`. `prompt -h dotfiles` for help.
+#
+#   ~/last/three/dirs 󰌾  branch !+?⇡ ❯
+#   directory  last 3 components, lock when not writable
+#   branch     current branch, or short hash when detached
+#   status     = conflicted  $ stashed  ✘ deleted  » renamed  ! modified
+#              + staged  ? untracked  ⇡ ahead  ⇣ behind  ⇕ diverged
+#   ❯          green, or red when the last command failed
+#
+# Hex colours need zsh 5.7+; nearcolor maps them on 256-colour terminals.
+
+prompt_dotfiles_help() {
+  print -r -- 'dotfiles: last 3 directories (lock when read-only), git branch and
+status (= conflicted, $ stashed, ✘ deleted, » renamed, ! modified, + staged,
+? untracked, ⇡⇣⇕ ahead/behind/diverged), ❯ red after a failed command.'
+}
+
+prompt_dotfiles_precmd() {
+  _prompt_ro=
+  [[ -w $PWD ]] || _prompt_ro=' 󰌾'
+
+  _prompt_git=
+  local out
+  out=$(git status --porcelain=v2 --branch --show-stash 2>/dev/null) || return
+
+  local line head oid ahead=0 behind=0 x y
+  local conflicted stashed deleted renamed modified staged untracked
+  for line in ${(f)out}; do
+    case $line in
+      ('# branch.oid '*) oid=${line#\# branch.oid } ;;
+      ('# branch.head '*) head=${line#\# branch.head } ;;
+      ('# branch.ab '*)
+        local ab=(${=${line#\# branch.ab }})
+        ahead=${ab[1]#+} behind=${ab[2]#-} ;;
+      ('# stash '*) stashed='$' ;;
+      ('u '*) conflicted='=' ;;
+      ([12]' '*)
+        x=${line[3]} y=${line[4]}
+        [[ $x != . ]] && staged='+'
+        [[ $x == D || $y == D ]] && deleted='✘'
+        [[ $x == R ]] && renamed='»'
+        [[ $y == M ]] && modified='!' ;;
+      ('? '*) untracked='?' ;;
+    esac
+  done
+
+  [[ $head == '(detached)' ]] && head=${oid[1,7]}
+  local ab_sym=
+  if (( ahead && behind )); then ab_sym='⇕'
+  elif (( ahead )); then ab_sym='⇡'
+  elif (( behind )); then ab_sym='⇣'
+  fi
+
+  local st=$conflicted$stashed$deleted$renamed$modified$staged$untracked$ab_sym
+  _prompt_git="%B%F{#b8bb26}"$''" ${head//\%/%%}%f%b "
+  [[ -n $st ]] && _prompt_git+="%B%F{#fb4934}$st%f%b "
+}
+
+prompt_dotfiles_setup() {
+  [[ $COLORTERM == (truecolor|24bit) ]] || zmodload zsh/nearcolor 2>/dev/null
+
+  # promptinit applies these options and restores them on `prompt <other>`.
+  prompt_opts=(cr percent sp subst)
+
+  autoload -Uz add-zsh-hook
+  add-zsh-hook precmd prompt_dotfiles_precmd
+  prompt_cleanup 'add-zsh-hook -d precmd prompt_dotfiles_precmd; unset _prompt_ro _prompt_git'
+
+  PROMPT='%B%F{#d79921}%3~%f%b%F{red}${_prompt_ro}%f ${_prompt_git}%B%(?.%F{#b8bb26}.%F{#fb4934})❯%f%b '
+}
+
+prompt_dotfiles_setup "$@"

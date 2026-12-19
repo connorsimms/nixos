@@ -1,0 +1,7 @@
+CompileFlags:
+  # Removes GCC-injected flags that clang rejects.
+  # Projects using modules should override this.
+  Remove:
+    - -fmodules-ts
+    - -fmodule-mapper=*
+    - -fdeps-format=*

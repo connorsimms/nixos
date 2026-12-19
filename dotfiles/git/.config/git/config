@@ -1,0 +1,18 @@
+[user]
+	name = Connor Simms
+	email = connorvsimms@gmail.com
+
+[init]
+	defaultBranch = main
+
+[core]
+	editor = vim
+
+[alias]
+	st = status
+	sw = switch
+	co = checkout
+
+# Per-machine overrides
+[include]
+	path = ~/.config/git/local
