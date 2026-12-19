@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }:
 {
@@ -23,6 +22,6 @@
       pkgs.xwayland-satellite
     ];
 
-    xdg.configFile."niri/config.kdl".source = inputs.self + "/dotfiles/niri/config.kdl";
+    modules.dotfiles.packages = [ "niri" ];
   };
 }

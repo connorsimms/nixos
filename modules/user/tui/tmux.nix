@@ -1,7 +1,7 @@
 {
   config,
   lib,
-  inputs,
+  pkgs,
   ...
 }:
 {
@@ -9,13 +9,10 @@
     enable = lib.mkEnableOption "Tmux";
   };
 
+  # Plain tmux reading ~/.tmux.conf: programs.tmux would also generate
+  # ~/.config/tmux/tmux.conf.
   config = lib.mkIf config.modules.tmux.enable {
-    programs.tmux = {
-      enable = true;
-    };
-
-    xdg.configFile."tmux/tmux.conf" = {
-      source = inputs.self + "/dotfiles/tmux/tmux.conf";
-    };
+    home.packages = [ pkgs.tmux ];
+    modules.dotfiles.packages = [ "tmux" ];
   };
 }

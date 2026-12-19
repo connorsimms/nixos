@@ -1,8 +1,8 @@
 { lib, ... }:
 {
   # One file per language server, each installing the binary that the matching
-  # dotfiles/nvim/after/lsp/<name>.lua expects on PATH. Keep the two in step:
-  # dotfiles/nvim/lua/lsp.lua enables servers by name, and a server enabled
+  # dotfiles/nvim/.config/nvim/after/lsp/<name>.lua expects on PATH. Keep the two in step:
+  # dotfiles/nvim/.config/nvim/lua/lsp.lua enables servers by name, and a server enabled
   # there without a module here silently fails to attach.
   imports = [
     ./basedpyright.nix

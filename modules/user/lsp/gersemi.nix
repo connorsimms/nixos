@@ -13,7 +13,7 @@
     };
   };
 
-  # A formatter rather than a language server. dotfiles/nvim/lua/lsp.lua runs it
+  # A formatter rather than a language server. dotfiles/nvim/.config/nvim/lua/lsp.lua runs it
   # on save for CMake files in projects that carry a .gersemirc.
   config = lib.mkIf config.modules.lsp.gersemi.enable {
     home.packages = [

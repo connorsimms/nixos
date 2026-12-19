@@ -1,7 +1,7 @@
 {
   config,
   lib,
-  inputs,
+  pkgs,
   ...
 }:
 {
@@ -9,14 +9,14 @@
     enable = lib.mkEnableOption "Vim";
   };
 
+  # Plain vim reading ~/.vimrc: programs.vim would wrap it with a generated
+  # vimrc of its own.
   config = lib.mkIf config.modules.vim.enable {
-    programs.vim = {
-      enable = true;
-      defaultEditor = !config.modules.neovim.enable;
+    home.packages = [ pkgs.vim ];
+    home.sessionVariables = lib.mkIf (!config.modules.neovim.enable) {
+      EDITOR = "vim";
+      VISUAL = "vim";
     };
-
-    xdg.configFile."vim/vimrc" = {
-      source = inputs.self + "/dotfiles/vim/vimrc";
-    };
+    modules.dotfiles.packages = [ "vim" ];
   };
 }

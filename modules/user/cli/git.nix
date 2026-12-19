@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  inputs,
+  ...
+}:
 {
   options.modules.cli.git = {
     enable = lib.mkOption {
@@ -8,24 +13,13 @@
     };
   };
 
+  # Settings live in dotfiles/git/.config/git/config so they also work without nix
+  # (./link.sh git). home-manager still owns ~/.config/git/config, so other
+  # modules can add to programs.git.settings; it includes the dotfile.
   config = lib.mkIf config.modules.cli.git.enable {
     programs.git = {
       enable = true;
-      settings = {
-        user = {
-          name = "Connor Simms";
-          email = "connorvsimms@gmail.com";
-        };
-
-        init.defaultBranch = "main";
-        core.editor = "vim";
-
-        alias = {
-          st = "status";
-          sw = "switch";
-          co = "checkout";
-        };
-      };
+      includes = [ { path = "${inputs.self}/dotfiles/git/.config/git/config"; } ];
     };
   };
 }

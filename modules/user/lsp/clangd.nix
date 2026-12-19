@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }:
 {
@@ -15,21 +14,12 @@
   };
 
   # clangd reads its user config from ~/Library/Preferences on darwin rather
-  # than XDG, so the same dotfile is linked to a per-platform location.
-  config = lib.mkIf config.modules.lsp.clangd.enable (
-    lib.mkMerge [
-      {
-        home.packages = [
-          pkgs.clang-tools
-        ];
-      }
-      (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
-        home.file."Library/Preferences/clangd/config.yaml".source =
-          inputs.self + "/dotfiles/clangd/config.yaml";
-      })
-      (lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
-        xdg.configFile."clangd/config.yaml".source = inputs.self + "/dotfiles/clangd/config.yaml";
-      })
+  # than XDG; clangd-darwin links the same file there.
+  config = lib.mkIf config.modules.lsp.clangd.enable {
+    home.packages = [ pkgs.clang-tools ];
+    modules.dotfiles.packages = [
+      "clangd"
     ]
-  );
+    ++ lib.optional pkgs.stdenv.hostPlatform.isDarwin "clangd-darwin";
+  };
 }

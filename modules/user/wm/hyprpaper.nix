@@ -15,12 +15,12 @@
       settings = {
         splash = false;
 
-        preload = [ "${inputs.self}/dotfiles/assets/5120x1440/bg2.jpg" ];
+        preload = [ "${inputs.self}/assets/5120x1440/bg2.jpg" ];
 
         wallpaper = [
           {
             monitor = "";
-            path = "${inputs.self}/dotfiles/assets/5120x1440/bg2.jpg";
+            path = "${inputs.self}/assets/5120x1440/bg2.jpg";
           }
         ];
       };

@@ -2,6 +2,7 @@
 {
   imports = [
     ./darwin.nix
+    ./dotfiles.nix
     ./cli
     ./editor
     ./gui

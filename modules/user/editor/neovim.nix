@@ -1,5 +1,4 @@
 {
-  inputs,
   config,
   lib,
   pkgs,
@@ -10,54 +9,29 @@
     enable = lib.mkEnableOption "Neovim configuration";
   };
 
+  # Plugins are managed by vim.pack in dotfiles/nvim/.config/nvim/lua/pack.lua,
+  # pinned by nvim-pack-lock.json, on every machine. Nix only provides what
+  # vim.pack can't: the treesitter parsers (with their matching queries) and
+  # the tools plugins call.
   config = lib.mkIf config.modules.neovim.enable {
     modules.vim.enable = lib.mkDefault true;
     programs.neovim = {
       enable = true;
       defaultEditor = true;
-      plugins = [
-        # Dependencies
-        pkgs.vimPlugins.plenary-nvim
-        pkgs.vimPlugins.nvim-web-devicons
+      # Load home-manager's generated Lua via the wrapper, leaving
+      # ~/.config/nvim/init.lua to the dotfile.
+      sideloadInitLua = true;
+      plugins = builtins.attrValues pkgs.vimPlugins.nvim-treesitter.grammarPlugins;
 
-        # Navigation
-        pkgs.vimPlugins.oil-nvim
-        pkgs.vimPlugins.telescope-nvim
-        pkgs.vimPlugins.telescope-fzf-native-nvim
-
-        # Treesitter
-        pkgs.vimPlugins.nvim-treesitter.withAllGrammars
-        pkgs.vimPlugins.nvim-treesitter-textobjects
-
-        # LSP
-        pkgs.vimPlugins.nvim-lspconfig
-
-        # Appearance
-        pkgs.vimPlugins.melange-nvim
-        pkgs.vimPlugins.lualine-nvim
-      ];
-
-      # Dependencies for plugins
       extraPackages = [
-        # Navigation
+        # vim.pack
+        pkgs.git
+        # snacks picker
         pkgs.fd
-        pkgs.fzf
         pkgs.ripgrep
       ];
     };
 
-    xdg.configFile."nvim/init.lua" = {
-      source = inputs.self + "/dotfiles/nvim/init.lua";
-    };
-
-    xdg.configFile."nvim/lua" = {
-      source = inputs.self + "/dotfiles/nvim/lua";
-      recursive = true;
-    };
-
-    xdg.configFile."nvim/after/lsp" = {
-      source = inputs.self + "/dotfiles/nvim/after/lsp";
-      recursive = true;
-    };
+    modules.dotfiles.packages = [ "nvim" ];
   };
 }

@@ -14,6 +14,7 @@
       enable = true;
       package = pkgs.ly;
       settings = {
+        tty = 2;
         animation = "colormix";
         animate = true;
       };
